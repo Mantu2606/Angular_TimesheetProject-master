@@ -1,0 +1,145 @@
+<div class="container mt-4" *ngIf="employeeForm">
+  <h4 class="text-center">Edit Employee</h4>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" class="row g-3 shadow p-4 bg-light rounded">
+
+    <!-- Employee Name -->
+    <div class="col-md-6">
+  <label for="empName" class="form-label">Name</label>
+  <input
+    type="text"
+    id="empName"
+    class="form-control"
+    formControlName="empName"
+    required
+    maxlength="50"
+  />
+  <div *ngIf="employeeForm.get('empName')?.touched && employeeForm.get('empName')?.invalid" class="text-danger">
+    <span *ngIf="employeeForm.get('empName')?.errors?.['required']">Name is required.</span>
+    <span *ngIf="employeeForm.get('empName')?.errors?.['maxlength']">Max 50 characters allowed.</span>
+    <span *ngIf="employeeForm.get('empName')?.errors?.['pattern']">Name must contain only letters.</span>
+  </div>
+</div>
+
+
+    <!-- Email -->
+    <div class="col-md-6">
+      <label for="empEmailId" class="form-label">Email</label>
+      <input type="email" id="empEmailId" class="form-control" formControlName="empEmailId" required maxlength="50" />
+      <div *ngIf="employeeForm.get('empEmailId')?.touched && employeeForm.get('empEmailId')?.invalid" class="text-danger">
+        <span *ngIf="employeeForm.get('empEmailId')?.errors?.['required']">Email is required.</span>
+        <span *ngIf="employeeForm.get('empEmailId')?.errors?.['email']">Invalid email format.</span>
+        <span *ngIf="employeeForm.get('empEmailId')?.errors?.['maxlength']">Max 50 characters allowed.</span>
+      </div>
+    </div>
+
+    <!-- Mobile No -->
+    <div class="col-md-6">
+      <label for="empMobileNo" class="form-label">Mobile No</label>
+      <input
+        type="text"
+        id="empMobileNo"
+        class="form-control"
+        formControlName="empMobileNo"
+        required
+        maxlength="10"
+        pattern="^[0-9]{10}$"
+        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+      />
+      <div *ngIf="employeeForm.get('empMobileNo')?.touched && employeeForm.get('empMobileNo')?.invalid" class="text-danger">
+        <span *ngIf="employeeForm.get('empMobileNo')?.errors?.['required']">Mobile number is required.</span>
+        <span *ngIf="employeeForm.get('empMobileNo')?.errors?.['pattern']">Must be 10-digit number.</span>
+      </div>
+    </div>
+
+    <!-- Employee Code -->
+    <div class="col-md-6">
+      <label for="empCode" class="form-label">Employee Code</label>
+      <input type="text" id="empCode" class="form-control" formControlName="empCode" required maxlength="20" />
+      <div *ngIf="employeeForm.get('empCode')?.touched && employeeForm.get('empCode')?.invalid" class="text-danger">
+        <span *ngIf="employeeForm.get('empCode')?.errors?.['required']">Employee Code is required.</span>
+        <span *ngIf="employeeForm.get('empCode')?.errors?.['maxlength']">Max 20 characters allowed.</span>
+      </div>
+    </div>
+
+    <!-- Role -->
+    <div class="col-md-6">
+      <label for="roleId" class="form-label">Role</label>
+      <select class="form-select" id="roleId" formControlName="roleId" required>
+        <option value="">-- Select Role --</option>
+        <option *ngFor="let role of roleslist" [value]="role.roleId">
+          {{ role.roleName }}
+        </option>
+      </select>
+      <div *ngIf="employeeForm.get('roleId')?.touched && employeeForm.get('roleId')?.invalid" class="text-danger">
+        Role is required.
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="col-md-6">
+      <label for="empPassword" class="form-label">Password</label>
+      <input
+        type="password"
+        id="empPassword"
+        class="form-control"
+        formControlName="empPassword"
+        required
+        maxlength="20"
+      />
+      <div *ngIf="employeeForm.get('empPassword')?.touched && employeeForm.get('empPassword')?.invalid" class="text-danger">
+        <span *ngIf="employeeForm.get('empPassword')?.errors?.['required']">Password is required.</span>
+        <span *ngIf="employeeForm.get('empPassword')?.errors?.['pattern']">
+          Must be 6+ characters, include uppercase, lowercase, number & special char.
+        </span>
+        <span *ngIf="employeeForm.get('empPassword')?.errors?.['maxlength']">Max 20 characters allowed.</span>
+      </div>
+    </div>
+
+    <!-- Line Manager -->
+    <div class="col-md-6">
+      <label for="lineManagerId" class="form-label">Line Manager</label>
+      <select class="form-select" id="lineManagerId" formControlName="lineManagerId" required>
+        <option value="">-- Select Line Manager --</option>
+        <ng-container *ngFor="let emp of employees">
+          <option *ngIf="emp.roleName?.toLowerCase() === 'project manager'" [value]="emp.empId">
+            {{ emp.empName }}
+          </option>
+        </ng-container>
+      </select>
+      <div *ngIf="employeeForm.get('lineManagerId')?.touched && employeeForm.get('lineManagerId')?.invalid" class="text-danger">
+        Line Manager is required.
+      </div>
+    </div>
+
+    <!-- Line Manager Email -->
+    <div class="col-md-6">
+      <label for="lineManagerEmailId" class="form-label">Line Manager Email</label>
+      <select class="form-select" id="lineManagerEmailId" formControlName="lineManagerEmailId" required>
+        <option value="">-- Select Line Manager --</option>
+        <ng-container *ngFor="let emp of employees">
+          <option *ngIf="emp.roleName?.toLowerCase() === 'project manager'" [value]="emp.empId">
+            {{ emp.empEmailId }}
+          </option>
+        </ng-container>
+      </select>
+      <div *ngIf="employeeForm.get('lineManagerEmailId')?.touched && employeeForm.get('lineManagerEmailId')?.invalid" class="text-danger">
+        Line Manager Email is required.
+      </div>
+    </div>
+
+    <!-- Active Checkbox -->
+    <div class="col-md-6 form-check mt-4">
+      <input type="checkbox" class="form-check-input" id="isActive" formControlName="isActive" />
+      <label class="form-check-label" for="isActive">Active</label>
+    </div>
+
+    <!-- Submit -->
+    <div class="col-12 text-center mt-3">
+      <button type="submit" class="btn btn-primary" [disabled]="employeeForm.invalid">Update</button>
+    </div>
+  </form>
+</div>
+
+<div *ngIf="successMessage" class="alert alert-success mt-3">{{ successMessage }}</div>
+<div *ngIf="errorMessage" class="alert alert-danger mt-3">{{ errorMessage }}</div>

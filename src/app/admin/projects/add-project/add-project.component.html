@@ -1,0 +1,67 @@
+<form [formGroup]="projectForm" (ngSubmit)="onSubmit()" class="bg-white p-4 shadow rounded">
+  <div class="row g-3">
+
+    <!-- Client Dropdown -->
+    <div class="col-md-6">
+      <label>Client Name</label>
+      <select class="form-select" formControlName="clientId">
+        <option value="">-- Select Client --</option>
+        <option *ngFor="let client of clients" [value]="client.clienT_Id">
+          {{ client.clienT_NAME }}
+        </option>
+      </select>
+      <div *ngIf="projectForm.get('clientId')?.touched && projectForm.get('clientId')?.invalid" class="text-danger">
+        Client is required
+      </div>
+    </div>
+
+    <!-- Project Code -->
+    <div class="col-md-6">
+      <label>Project Code</label>
+      <input type="text" class="form-control" formControlName="projCode" maxlength="10" required>
+      <div *ngIf="projectForm.get('projCode')?.touched && projectForm.get('projCode')?.invalid" class="text-danger">
+        <div *ngIf="projectForm.get('projCode')?.errors?.['required']">Project Code is required</div>
+        <div *ngIf="projectForm.get('projCode')?.errors?.['maxlength']">Max 10 characters allowed</div>
+      </div>
+    </div>
+
+    <!-- Project Name -->
+    <div class="col-md-6">
+      <label>Project Name</label>
+      <input type="text" class="form-control" formControlName="projName" maxlength="100" required>
+      <div *ngIf="projectForm.get('projName')?.touched && projectForm.get('projName')?.invalid" class="text-danger">
+        <div *ngIf="projectForm.get('projName')?.errors?.['required']">Project Name is required</div>
+        <div *ngIf="projectForm.get('projName')?.errors?.['maxlength']">Max 100 characters allowed</div>
+      </div>
+    </div>
+
+    <!-- Project Description -->
+    <div class="col-md-6">
+      <label>Project Description</label>
+      <textarea class="form-control" formControlName="projDesc" rows="3" maxlength="250" required></textarea>
+      <div *ngIf="projectForm.get('projDesc')?.touched && projectForm.get('projDesc')?.invalid" class="text-danger">
+        Max 250 characters allowed
+      </div>
+    </div>
+
+    <!-- Is Active -->
+    <div class="col-md-6">
+      <label>Is Active</label>
+      <select class="form-select" formControlName="isActive">
+        <option [value]="true">Yes</option>
+        <option [value]="false">No</option>
+      </select>
+      <div *ngIf="projectForm.get('isActive')?.touched && projectForm.get('isActive')?.invalid" class="text-danger">
+        Please select status
+      </div>
+    </div>
+
+  </div>
+
+  <div class="text-center mt-4">
+    <button type="submit" class="btn btn-primary" [disabled]="projectForm.invalid">Add Project</button>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success text-center mt-3">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-danger text-center mt-3">{{ errorMessage }}</div>
+</form>

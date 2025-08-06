@@ -1,0 +1,63 @@
+<div class="container mt-4">
+  <h4 class="text-center mb-4">Edit Role</h4>
+
+  <form [formGroup]="roleForm" (ngSubmit)="onSubmit()" class="bg-light p-4 rounded shadow">
+    
+    <!-- Role Code -->
+    <div class="mb-3">
+      <label for="roleCode">Role Code</label>
+      <input
+        type="text"
+        id="roleCode"
+        class="form-control"
+        formControlName="roleCode"
+        required
+        maxlength="10"
+      />
+      <div *ngIf="roleForm.get('roleCode')?.touched && roleForm.get('roleCode')?.invalid" class="text-danger mt-1">
+        <span *ngIf="roleForm.get('roleCode')?.errors?.['required']">Role Code is required.</span>
+        <span *ngIf="roleForm.get('roleCode')?.errors?.['maxlength']">Max 10 characters allowed.</span>
+      </div>
+    </div>
+
+    <!-- Role Name -->
+    <div class="mb-3">
+      <label for="roleName">Role Name</label>
+      <input
+        type="text"
+        id="roleName"
+        class="form-control"
+        formControlName="roleName"
+        required
+        maxlength="50"
+        pattern="^[a-zA-Z ]+$"
+      />
+      <div *ngIf="roleForm.get('roleName')?.touched && roleForm.get('roleName')?.invalid" class="text-danger mt-1">
+        <span *ngIf="roleForm.get('roleName')?.errors?.['required']">Role Name is required.</span>
+        <span *ngIf="roleForm.get('roleName')?.errors?.['maxlength']">Max 50 characters allowed.</span>
+        <span *ngIf="roleForm.get('roleName')?.errors?.['pattern']">Only letters and spaces allowed.</span>
+      </div>
+    </div>
+
+    <!-- Is Active -->
+    <div class="mb-3">
+      <label for="isActive">Is Active</label>
+      <select class="form-select" formControlName="isActive" id="isActive" required>
+        <option [value]="true">Yes</option>
+        <option [value]="false">No</option>
+      </select>
+    </div>
+
+    <!-- Submit Buttons -->
+    <div class="text-center">
+      <button type="submit" class="btn btn-primary" [disabled]="roleForm.invalid">Update Role</button>
+      <button type="button" class="btn btn-secondary ms-2" (click)="cancelEdit()">
+        Cancel
+      </button>
+    </div>
+
+    <!-- Success & Error Messages -->
+    <div *ngIf="successMessage" class="alert alert-success mt-3 text-center">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="alert alert-danger mt-3 text-center">{{ errorMessage }}</div>
+  </form>
+</div>

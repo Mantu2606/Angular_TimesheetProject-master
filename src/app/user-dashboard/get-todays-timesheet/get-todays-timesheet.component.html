@@ -1,0 +1,79 @@
+<app-navbar></app-navbar>
+
+<div class="container mt-5">
+  <div class="card shadow-lg border-0 rounded-4">
+    <div class="card-header bg-dark text-white text-center rounded-top-4">
+      <h4 class="mb-0"><i class="fas fa-clock me-2"></i>Today's Timesheet Summary</h4>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover table-sm table-bordered align-middle text-center mb-0">
+          <thead class="table-secondary">
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Employee</th>
+              <th scope="col">Time Slot</th>
+              <th scope="col">Hours</th>
+              <th scope="col">Project</th>
+              <th scope="col">Function</th>
+              <th scope="col">Module</th>
+              <th scope="col">From</th>
+              <th scope="col">To</th>
+              <!-- <th scope="col">Description</th> -->
+              <th scope="col">Created By</th>
+              <th scope="col">Created On</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let t of timesheets">
+              <td><span class="badge bg-light text-dark">{{ t.timesheetDate }}</span></td>
+              <td>{{ t.employeeName }}</td>
+              <td><span class=" text-dark">{{ t.timeslot }}</span></td>
+              <td><strong>{{ t.hours }}</strong></td>
+              <td>{{ t.projectName }}</td>
+              <td>{{ t.functionName }}</td>
+              <td>{{ t.moduleName }}</td>
+              <td>{{ t.timeFrom }}</td>
+              <td>{{ t.timeTo }}</td>
+              <!-- <td class="text-start">{{ t.description }}</td> -->
+              <td>{{ t.createdBy }}</td>
+              <td>{{ t.createdDate }}</td>
+            </tr>
+            <tr *ngIf="timesheets.length === 0">
+              <td colspan="12" class="text-center text-danger fw-semibold py-3">
+                <i class="fas fa-exclamation-circle me-2"></i>No timesheet found for today.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="card-footer bg-white d-flex justify-content-between align-items-center px-4 py-3" *ngIf="totalCount > pageSize">
+      <span class="text-muted">
+        Showing {{ (currentPage - 1) * pageSize + 1 }} - 
+        {{ Math.min(currentPage * pageSize, totalCount) }} of {{ totalCount }}
+      </span>
+
+      <nav>
+        <ul class="pagination mb-0">
+          <li class="page-item" [class.disabled]="currentPage === 1">
+            <a class="page-link" (click)="onPageChange(currentPage - 1)">
+              <i class="fas fa-angle-left"></i> Prev
+            </a>
+          </li>
+          <li class="page-item disabled">
+            <span class="page-link bg-light text-dark">{{ currentPage }}</span>
+          </li>
+          <li class="page-item" [class.disabled]="(currentPage * pageSize) >= totalCount">
+            <a class="page-link" (click)="onPageChange(currentPage + 1)">
+              Next <i class="fas fa-angle-right"></i>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>

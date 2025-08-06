@@ -1,0 +1,50 @@
+<div class="table-responsive">
+  <table class="table table-light table-striped table-hover align-middle text-center">
+    <thead class="table-light text-dark">
+      <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Mobile No</th>
+        <th>Role</th>
+        <th>Active</th>
+        <th>Manager</th>
+        <th>Last Login</th>
+        <th>Edit</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>{{ emp.empCode }}</td>
+        <td>{{ emp.empName }}</td>
+        <td>{{ emp.empEmailId }}</td>
+        <td>{{ emp.empMobileNo }}</td>
+        <td>{{ emp.roleName }}</td>
+        <td>
+          <span class="badge" [ngClass]="emp.isActive ? 'bg-success' : 'bg-danger'">
+            {{ emp.isActive ? 'Yes' : 'No' }}
+          </span>
+        </td>
+        <td>{{ emp.lineManagerName  || 'N/A' }}</td>
+        <td>{{ emp.empLastLogin ? (emp.empLastLogin | date:'short') : 'Never' }}</td>
+        <td><button class="btn btn-warning btn-sm" (click)="editEmployee(emp.empId)">Edit</button></td>
+        <td><button class="btn btn-danger btn-sm" (click)="deleteEmployee(emp.empId)">Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+    
+<!-- <app-edit-employee *ngIf="showEditForm" [selectedEmployee]="selectedEmployee"></app-edit-employee> -->
+
+  <div class="d-flex justify-content-center  ">
+  <div>
+    <button class="btn btn-outline-secondary btn-sm me-1" (click)="goToFirstPage()" [disabled]="currentPage === 1">First</button>
+    <button class="btn btn-secondary btn-sm me-1" (click)="previousPage()" [disabled]="currentPage === 1">Previous</button>
+    
+    <span>Page {{ currentPage }} of {{ totalPages }} </span>
+    <button class="btn btn-secondary btn-sm me-1" (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+    <button class="btn btn-outline-secondary btn-sm" (click)="goToLastPage()" [disabled]="currentPage === totalPages">Last</button>
+  </div>
+</div>
+

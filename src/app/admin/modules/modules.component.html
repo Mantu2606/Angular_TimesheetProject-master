@@ -1,0 +1,42 @@
+<div class="container mt-4">
+  <h4 class="mb-3">Module List</h4>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped mt-3" *ngIf="modules.length > 0">
+      <thead class="table-dark">
+        <tr>
+          <!-- <th>MOD_ID</th> -->
+          <th>FUN_NAME</th>
+          <th>MOD_CODE</th>
+          <th>MOD_NAME</th>
+          <!-- <th>CREATED_BY</th>
+          <th>CREATED_DATE</th>
+          <th>UPDATED_BY</th>
+          <th>UPDATED_DATE</th> -->
+          <th>IS_ACTIVE</th>
+          <th>EDIT</th>
+          <th>DELETE</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let mod of modules">
+          <!-- <td>{{ mod.moD_ID }}</td> -->
+          <td>{{ mod.fuN_NAME }}</td>
+          <td>{{ mod.moD_CODE }}</td>
+          <td>{{ mod.moD_NAME }}</td>
+          <!-- <td>{{ mod.createD_BY }}</td>
+          <td>{{ mod.createD_DATE | date: 'short' }}</td>
+          <td>{{ mod.updateD_BY || '-' }}</td>
+          <td>{{ mod.updateD_DATE ? (mod.updateD_DATE | date: 'short') : '-' }}</td> -->
+          <td>{{ mod.iS_ACTIVE ? 'Yes' : 'No' }}</td>
+          <td>
+            <button class="btn btn-sm btn-warning" *ngIf="mod.moD_ID !== undefined" (click)="editModule(mod.moD_ID)">Edit</button>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-danger" *ngIf="mod.moD_ID !== undefined" (click)="deleteModule(mod.moD_ID)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

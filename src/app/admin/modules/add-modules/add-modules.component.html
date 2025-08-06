@@ -1,0 +1,61 @@
+<div class="container mt-4">
+  <h4 class="text-primary">Add Module</h4>
+
+  <form [formGroup]="moduleForm" (ngSubmit)="onSubmit()">
+    <!-- Function Dropdown -->
+    <div class="mb-3">
+      <label for="FUN_ID" class="form-label">Function</label>
+      <select class="form-select" id="FUN_ID" formControlName="FUN_ID" required>
+        <option value="">-- Select Function --</option>
+        <option *ngFor="let f of functions" [value]="f.fuN_ID">
+          {{ f.fuN_NAME }}
+        </option>
+      </select>
+      <div *ngIf="moduleForm.get('FUN_ID')?.touched && moduleForm.get('FUN_ID')?.invalid" class="text-danger">
+        Function is required.
+      </div>
+    </div>
+
+    <!-- Module Code -->
+    <div class="mb-3">
+      <label for="MOD_CODE" class="form-label">Module Code</label>
+      <input type="text" id="MOD_CODE" class="form-control" formControlName="MOD_CODE" required maxlength="10" />
+      <div *ngIf="moduleForm.get('MOD_CODE')?.touched && moduleForm.get('MOD_CODE')?.invalid" class="text-danger">
+        Module code is required (max 10 characters).
+      </div>
+    </div>
+
+    <!-- Module Name -->
+    <div class="mb-3">
+      <label for="MOD_NAME" class="form-label">Module Name</label>
+      <input
+        type="text"
+        id="MOD_NAME"
+        class="form-control"
+        formControlName="MOD_NAME"
+        required
+        maxlength="50"
+        pattern="^[a-zA-Z ]+$"
+      />
+      <div *ngIf="moduleForm.get('MOD_NAME')?.touched && moduleForm.get('MOD_NAME')?.errors?.['required']" class="text-danger">
+        Module name is required.
+      </div>
+      <div *ngIf="moduleForm.get('MOD_NAME')?.touched && moduleForm.get('MOD_NAME')?.errors?.['pattern']" class="text-danger">
+        Only letters allowed.
+      </div>
+    </div>
+
+    <!-- Is Active Checkbox -->
+    <div class="mb-3 form-check">
+      <input type="checkbox" id="IS_ACTIVE" class="form-check-input" formControlName="IS_ACTIVE" />
+      <label for="IS_ACTIVE" class="form-check-label">Is Active</label>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="btn btn-success" [disabled]="moduleForm.invalid">Insert Module</button>
+  </form>
+
+  <div *ngIf="successMessage" class="alert alert-success mt-3">
+    {{ successMessage }}
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="card p-3 mb-4">
+  <h5 class="mb-3">Add New Function</h5>
+  <form [formGroup]="functionForm" (ngSubmit)="addFunction()">
+    <div class="row g-3">
+      
+      <!-- Role Names -->
+      <div class="col-md-4">
+        <label class="form-label">Role Name <span class="text-danger">*</span></label>
+        <select class="form-select" formControlName="rolE_ID">
+          <option value="" disabled selected>Select Role</option>
+          <option *ngFor="let role of roleslist" [value]="role.roleId">{{ role.roleName }}</option>
+        </select>
+        <div class="text-danger" *ngIf="functionForm.get('rolE_ID')?.touched && functionForm.get('rolE_ID')?.invalid">
+          Role is required.
+        </div>
+      </div>
+
+      <!-- Function Code -->
+      <div class="col-md-4">
+        <label class="form-label">Function Code <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" formControlName="fuN_CODE" maxlength="10" placeholder="Enter function code">
+        <div class="text-danger" *ngIf="functionForm.get('fuN_CODE')?.touched && functionForm.get('fuN_CODE')?.invalid">
+          Function Code is required (max 10 chars).
+        </div>
+      </div>
+
+      <!-- Function Name -->
+      <div class="col-md-4">
+        <label class="form-label">Function Name <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" formControlName="fuN_NAME" maxlength="100" placeholder="Enter function name">
+        <div class="text-danger" *ngIf="functionForm.get('fuN_NAME')?.touched && functionForm.get('fuN_NAME')?.invalid">
+          Function Name is required (max 100 chars).
+        </div>
+      </div>
+
+      <!-- Is Active -->
+      <div class="col-md-4">
+        <label class="form-label">Is Active <span class="text-danger">*</span></label>
+        <select class="form-select" formControlName="iS_ACTIVE">
+          <option [value]="true">Yes</option>
+          <option [value]="false">No</option>
+        </select>
+        <div class="text-danger" *ngIf="functionForm.get('iS_ACTIVE')?.touched && functionForm.get('iS_ACTIVE')?.invalid">
+          Please select status.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="mt-4">
+      <button class="btn btn-primary" type="submit" [disabled]="functionForm.invalid">
+        Add Function
+      </button>
+    </div>
+  </form>
+</div>

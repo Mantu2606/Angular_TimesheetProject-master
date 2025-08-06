@@ -1,0 +1,59 @@
+<div class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Sr. No.</th>
+        <th>Timeslot</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let slot of timeslots; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>
+          <ng-container *ngIf="editingSlotId !== slot.sloT_ID; else editTpl">
+            {{ slot.timeslot }}
+          </ng-container>
+
+          <ng-template #editTpl>
+            <input
+              [(ngModel)]="editedTimeslot"
+              #timeslotInput="ngModel"
+              name="editedTimeslot{{i}}"
+              class="form-control"
+              maxlength="50"
+              required
+              [ngClass]="{
+                'is-invalid': timeslotInput.invalid && (timeslotInput.dirty || timeslotInput.touched)
+              }"
+            />
+            <div
+              *ngIf="timeslotInput.invalid && (timeslotInput.dirty || timeslotInput.touched)"
+              class="invalid-feedback"
+            >
+              <div *ngIf="timeslotInput.errors?.['required']">Timeslot is required.</div>
+              <div *ngIf="timeslotInput.errors?.['maxlength']">Maximum 50 characters allowed.</div>
+            </div>
+          </ng-template>
+        </td>
+
+        <td>
+          <ng-container *ngIf="editingSlotId === slot.sloT_ID; else viewBtns">
+            <button
+              class="btn btn-success btn-sm mx-3"
+              (click)="saveEdit()"
+              [disabled]="timeslotInput.invalid"
+            >
+              Save
+            </button>
+            <button class="btn btn-secondary btn-sm" (click)="cancelEdit()">Cancel</button>
+          </ng-container>
+
+          <ng-template #viewBtns>
+            <button class="btn btn-warning btn-sm" (click)="onEditClick(slot)">Edit</button>
+          </ng-template>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

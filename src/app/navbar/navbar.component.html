@@ -1,0 +1,34 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-light px-3">
+  <a class="navbar-brand text-dark" href="#"><i class="fas fa-clock me-2"></i>TimeSheet App</a>
+
+ 
+  <div class="ms-auto d-flex align-items-center text-dark">
+     <span><h5>{{currentTime}}</h5></span>
+    <!-- <span *ngIf="user" class="me-3">
+      👋 {{ user.empName }} ({{ user.roleName }})
+    </span> -->
+    <!-- <button class="btn btn-primary me-2" (click)="goToProfile()">Profile</button> -->
+
+    <span class="dropdown ">
+      <button *ngIf="loggedIn" class="btn btn-transparent me-3 dropdown-toggle" type="button" data-bs-toggle="dropdown"
+        aria-expanded="false">
+        👋 {{ user.empName }} ({{ user.roleName }})
+      </button>
+      <ul class="dropdown-menu">
+        <li>
+          <button class="dropdown-item" (click)="fillTimesheet()">Fill Timesheet</button>
+        </li>
+        <li>
+          <button class="dropdown-item" (click)="loadAllTimesheets()">My All Timesheets</button>
+        </li>
+        <li>
+          <button class="dropdown-item" (click)="loadTodayTimesheet()">Today Timesheet</button>
+        </li>
+
+      </ul>
+
+    </span>
+
+    <button *ngIf="loggedIn" class="btn btn-danger btn-sm" (click)="logout()">Logout</button>
+  </div>
+</nav>

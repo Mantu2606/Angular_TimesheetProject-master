@@ -1,0 +1,47 @@
+<div class="tab-pane fade show active mt-3" id="Functions" role="tabpanel">
+  <h4 class="mb-3">Function List</h4>
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Role Name</th>
+        <th>Code</th>
+        <th>Name</th>
+        <!-- <th>Created By</th>
+        <th>Created Date</th>
+        <th>Updated By</th>
+        <th>Updated Date</th> -->
+        <th>Active</th>
+        <th>Edit</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let fn of functions">
+        <td>{{ fn.rolE_NAME }}</td>
+        <td>{{ fn.fuN_CODE }}</td>
+        <td>{{ fn.fuN_NAME }}</td>
+        <!-- <td>{{ fn.createD_BY }}</td>
+        <td>{{ fn.createD_DATE | date: 'short' }}</td>
+        <td>{{ fn.updateD_BY || '-' }}</td>
+        <td>{{ fn.updateD_DATE ? (fn.updateD_DATE | date: 'short') : '-' }}</td> -->
+        <td>
+          <span class="badge" [ngClass]="fn.iS_ACTIVE ? 'bg-success' : 'bg-danger'">
+            {{ fn.iS_ACTIVE ? 'Yes' : 'No' }}
+          </span>
+        </td>
+        <td>
+            <button class="btn btn-sm btn-warning" (click)="editFunction(fn.fuN_ID)">Edit</button>
+        </td>
+        <td>
+            <button class="btn btn-sm btn-danger" (click)="deleteFunction(fn.fuN_ID)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+ <div *ngIf="successMessage" class="alert alert-success text-center mt-3">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-danger text-center mt-3">
+    {{ errorMessage }}
+  </div>

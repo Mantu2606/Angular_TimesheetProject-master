@@ -1,0 +1,8 @@
+.table-responsive {
+  /* background-color: #1f1f1f; */
+  padding: 1rem;
+  border-radius: 8px;
+}
+.table thead {
+  background-color: #ffffff;
+}

@@ -1,0 +1,63 @@
+<app-navbar></app-navbar>
+
+<div class="container my-4">
+  <h4 class="mb-4 text-primary-emphasis fw-bold"><i class="fas fa-clock me-2"></i>My All Timesheet</h4>
+
+  <div class="table-responsive shadow-sm border rounded">
+    <table class="table table-hover table-striped align-middle text-center">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Project</th>
+          <th scope="col">Function</th>
+          <th scope="col">Module</th>
+          <th scope="col">Slot</th>
+          <th scope="col">Hours</th>
+          <th scope="col">From</th>
+          <th scope="col">To</th>
+          <!-- <th scope="col">Description</th> -->
+          <th scope="col">Created On</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of timesheetList">
+          <td>{{ t.timesheetDate | date: 'MMM d, y' }}</td>
+          <td><span class="">{{ t.projectName }}</span></td>
+          <td>{{ t.functionName }}</td>
+          <td>{{ t.moduleName }}</td>
+          <td><span class=" fw-semibold">{{ t.timeSlot }}</span></td>
+          <td><span class=" fw-semibold">{{ t.hours }}</span></td>
+          <td>{{ t.timeFrom }}</td>
+          <td>{{ t.timeTo }}</td>
+          <!-- <td class="text-wrap text-break" style="max-width: 150px;">{{ t.description }}</td> -->
+          <td>{{ t.createdDate | date: 'MMM d, y, h:mm a' }}</td>
+        </tr>
+        <tr *ngIf="timesheetList?.length === 0">
+          <td colspan="10" class="text-center text-muted py-3">
+            <i class="fas fa-info-circle me-1"></i> No timesheets found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <nav *ngIf="totalCount > pageSize">
+    <ul class="pagination justify-content-center mt-3">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <a class="page-link" (click)="onPageChange(currentPage - 1)">
+          <i class="fas fa-chevron-left"></i> Prev
+        </a>
+      </li>
+      <li class="page-item" *ngFor="let i of [].constructor(Math.ceil(totalCount / pageSize)); let idx = index"
+          [class.active]="i === currentPage">
+        <a class="page-link" (click)="onPageChange(idx + 1)">{{ idx + 1 }}</a>
+      </li>
+      <li class="page-item" [class.disabled]="currentPage === Math.ceil(totalCount / pageSize)">
+        <a class="page-link" (click)="onPageChange(currentPage + 1)">
+          Next <i class="fas fa-chevron-right"></i>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>

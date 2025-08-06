@@ -1,0 +1,61 @@
+<div class="container mt-4">
+  <h4 class="text-primary mb-3">Edit Module</h4>
+
+  <form [formGroup]="moduleForm" (ngSubmit)="onUpdateModule()">
+    <!-- Function Dropdown -->
+    <div class="mb-3">
+      <label for="FUN_ID" class="form-label">Function</label>
+      <select class="form-select" id="FUN_ID" formControlName="FUN_ID" required>
+        <option value="">-- Select Function --</option>
+        <option *ngFor="let f of functions" [value]="f.fuN_ID">
+          {{ f.fuN_NAME }}
+        </option>
+      </select>
+      <div *ngIf="moduleForm.get('FUN_ID')?.touched && moduleForm.get('FUN_ID')?.hasError('required')" class="text-danger">
+        Function is required.
+      </div>
+    </div>
+
+    <!-- Module Code -->
+    <div class="mb-3">
+      <label for="MOD_CODE" class="form-label">Module Code</label>
+      <input type="text" class="form-control" id="MOD_CODE" formControlName="MOD_CODE" required maxlength="10" />
+      <div *ngIf="moduleForm.get('MOD_CODE')?.touched">
+        <div *ngIf="moduleForm.get('MOD_CODE')?.hasError('required')" class="text-danger">Module Code is required.</div>
+        <div *ngIf="moduleForm.get('MOD_CODE')?.hasError('maxlength')" class="text-danger">Max 10 characters allowed.</div>
+      </div>
+    </div>
+
+    <!-- Module Name -->
+    <div class="mb-3">
+      <label for="MOD_NAME" class="form-label">Module Name</label>
+      <input type="text" class="form-control" id="MOD_NAME" formControlName="MOD_NAME" required maxlength="50" />
+      <div *ngIf="moduleForm.get('MOD_NAME')?.touched">
+        <div *ngIf="moduleForm.get('MOD_NAME')?.hasError('required')" class="text-danger">Module Name is required.</div>
+        <div *ngIf="moduleForm.get('MOD_NAME')?.hasError('maxlength')" class="text-danger">Max 50 characters allowed.</div>
+      </div>
+    </div>
+
+    <!-- Is Active Dropdown -->
+    <div class="mb-3">
+      <label for="IS_ACTIVE" class="form-label">Is Active</label>
+      <select class="form-select" id="IS_ACTIVE" formControlName="IS_ACTIVE" required>
+        <option [value]="true">Yes</option>
+        <option [value]="false">No</option>
+      </select>
+      <div *ngIf="moduleForm.get('IS_ACTIVE')?.touched && moduleForm.get('IS_ACTIVE')?.hasError('required')" class="text-danger">
+        Please select active status.
+      </div>
+    </div>
+
+    <!-- Submit/Cancel -->
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-success" [disabled]="moduleForm.invalid">Update</button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+
+  <!-- Messages -->
+  <div *ngIf="errorMessage" class="alert alert-danger mt-3">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="alert alert-success mt-3">{{ successMessage }}</div>
+</div>
